@@ -1,0 +1,139 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #243247;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            font-size: 24px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #172554, #2563eb);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .hero a {
+            display: inline-block;
+            background: white;
+            color: #172554;
+            padding: 13px 28px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .features {
+            padding: 55px 8%;
+            text-align: center;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            width: 250px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000012;
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+            color: #1d4ed8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #172554;
+            color: white;
+        }
+
+        @media(max-width: 600px) {
+            .hero h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>📚 Library Management System</h2>
+</header>
+
+<section class="hero">
+    <h1>Welcome to Our Library</h1>
+    <p>Discover, Explore and Manage Your Books Easily.</p>
+    <a href="/login">Explore Library</a>
+</section>
+
+<section class="features" id="features">
+    <h2>Our Library Features</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>📖 Manage Books</h3>
+            <p>Add and organize library books.</p>
+        </div>
+
+        <div class="card">
+            <h3>🔍 Search Books</h3>
+            <p>Find books quickly and easily.</p>
+        </div>
+
+        <div class="card">
+            <h3>📚 Issue & Return</h3>
+            <p>Manage book issuing and returns.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>Library Management System | College Micro Project</p>
+</footer>
+
+</body>
+</html>

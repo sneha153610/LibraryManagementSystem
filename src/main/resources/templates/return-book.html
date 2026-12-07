@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Return Books</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef3f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #ddd;
+        }
+
+        h1 {
+            text-align: center;
+            color: #142d4e;
+        }
+
+        h2 {
+            color: #142d4e;
+            margin-top: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #142d4e;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f6fc;
+        }
+
+        button {
+            background: #16a34a;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #15803d;
+        }
+
+        .success {
+            color: green;
+            background: #e7f8ed;
+            padding: 12px;
+        }
+
+        .error {
+            color: #b91c1c;
+            background: #fee2e2;
+            padding: 12px;
+        }
+
+        .returned {
+            color: green;
+            font-weight: bold;
+        }
+
+        .issued {
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .empty {
+            text-align: center;
+            color: gray;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 15px;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🔄 Return Books</h1>
+
+    <p class="success"
+       th:if="${success}"
+       th:text="${success}">
+    </p>
+
+    <p class="error"
+       th:if="${error}"
+       th:text="${error}">
+    </p>
+
+    <h2>📚 Issued Books Records</h2>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Issue ID</th>
+                <th>Book ID</th>
+                <th>Student ID</th>
+                <th>Issue Date</th>
+                <th>Due Date</th>
+                <th>Return Date</th>
+                <th>Penalty</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr th:each="issued : ${issuedBooks}">
+
+                <td th:text="${issued.issueId}"></td>
+
+                <td th:text="${issued.bookId}"></td>
+
+                <td th:text="${issued.studentId}"></td>
+
+                <td th:text="${issued.issueDate}"></td>
+                <td th:text="${issued.dueDate != null ? issued.dueDate : '-'}"></td>
+
+                <td th:text="${issued.returnDate}"></td>
+                <td class="penalty" th:text="|₹${issued.penalty != null ? issued.penalty : 0}|"></td>
+
+                <td>
+                    <span th:if="${issued.status == 'Issued'}"
+                          class="issued">Issued</span>
+
+                    <span th:if="${issued.status == 'Returned'}"
+                          class="returned">Returned</span>
+                </td>
+
+                <td>
+
+                    <form th:if="${issued.status == 'Issued'}"
+                          action="/returnBook"
+                          method="post">
+
+                        <input type="hidden"
+                               name="issueId"
+                               th:value="${issued.issueId}">
+
+                        <button type="submit">
+                            Return Book
+                        </button>
+
+                    </form>
+
+                    <span th:if="${issued.status == 'Returned'}"
+                          class="returned">
+                        Already Returned
+                    </span>
+
+                </td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(issuedBooks)}">
+                <td colspan="7" class="empty">
+                    No issued books found.
+                </td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <a href="/dashboard" class="back">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

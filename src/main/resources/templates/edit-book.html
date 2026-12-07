@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Book</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef3f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #ddd;
+        }
+
+        h1 {
+            text-align: center;
+            color: #142d4e;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            color: #142d4e;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #142d4e;
+        }
+
+        .back {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            text-decoration: none;
+            color: #2563eb;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>✏️ Edit Book Details</h1>
+
+    <form action="/updateBook" method="post">
+
+        <label>Book ID</label>
+
+        <input type="text"
+               name="bookId"
+               th:value="${book.bookId}"
+               readonly>
+
+        <label>Book Name</label>
+
+        <input type="text"
+               name="bookName"
+               th:value="${book.bookName}"
+               required>
+
+        <label>Author Name</label>
+
+        <input type="text"
+               name="authorName"
+               th:value="${book.authorName}"
+               required>
+
+        <button type="submit">
+            Update Book
+        </button>
+
+    </form>
+
+    <a href="/books" class="back">
+        ← Back to Manage Books
+    </a>
+
+</div>
+
+</body>
+</html>
